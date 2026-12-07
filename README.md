@@ -7,7 +7,7 @@
 
 별도의 설치나 회원가입 없이 웹 브라우저에서 바로 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-0.12-orange)
+![Version](https://img.shields.io/badge/version-0.13-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
@@ -20,7 +20,7 @@
 - 최종 목표 : 지하 10,000m 도달
 - 목표 플레이 시간 : 90~120분
 - 지원 환경 : PC 및 모바일 웹 브라우저
-- 현재 버전 : v0.12
+- 현재 버전 : v0.13
 
 ## ✨ 주요 콘텐츠
 
@@ -30,6 +30,8 @@
 - 굴착 화면과 주요 상태 정보는 항상 표시
 - 선택한 탭만 표시하여 PC·모바일 및 티스토리 삽입 화면의 세로 길이 감소
 - 탭 전환 중에도 자동 굴착과 게임 진행 유지
+- 유물 및 업적은 페이지당 8개씩 표시하며, 페이지 번호 및 이전·다음 버튼으로 이동
+- 활성 유물 능력은 접이식 영역으로 표시
 
 ### ⛏️ 굴착 및 장비 강화
 
@@ -162,6 +164,7 @@ GitHub Pages를 통해 웹에서도 플레이할 수 있도록 배포할 수 있
 | v0.10 | 선택형 스토리 및 9종의 멀티 엔딩 |
 | v0.11 | 자동 굴착 전용 장비 외형 진화 추가 |
 | v0.12 | 5종 탭 메뉴, 사운드 기본 활성화, 모바일 및 티스토리 화면 길이 개선 |
+| v0.13 | 유물·업적 페이지 분할 및 활성 유물 능력 접기 기능 |
 
 ## 📌 개발 현황
 
