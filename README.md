@@ -7,7 +7,7 @@
 
 별도의 설치나 회원가입 없이 웹 브라우저에서 바로 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-0.13-orange)
+![Version](https://img.shields.io/badge/version-0.14-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
@@ -20,7 +20,7 @@
 - 최종 목표 : 지하 10,000m 도달
 - 목표 플레이 시간 : 90~120분
 - 지원 환경 : PC 및 모바일 웹 브라우저
-- 현재 버전 : v0.13
+- 현재 버전 : v0.14
 
 ## ✨ 주요 콘텐츠
 
@@ -165,6 +165,7 @@ GitHub Pages를 통해 웹에서도 플레이할 수 있도록 배포할 수 있
 | v0.11 | 자동 굴착 전용 장비 외형 진화 추가 |
 | v0.12 | 5종 탭 메뉴, 사운드 기본 활성화, 모바일 및 티스토리 화면 길이 개선 |
 | v0.13 | 유물·업적 페이지 분할 및 활성 유물 능력 접기 기능 |
+| v0.14 | 큰 금액의 G 접미사 제거 및 굴착 버튼 위치 안정화 |
 
 ## 📌 개발 현황
 
