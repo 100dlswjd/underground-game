@@ -223,7 +223,7 @@ $('infStart').onclick=()=>{if(challenge?.running)return;challenge={depth:0,elaps
 $('infDig').onclick=()=>{if(!challenge?.running)return;challengeTick();if(!challenge.running)return;const now=performance.now();if(now-challenge.clickAt<60)return;challenge.clickAt=now;challenge.clicks++;challenge.clickFlash=.15;challenge.depth+=challenge.manual*challengeEff(challenge.depth);sfx('manual');paintChallenge()};
 $('infExit').onclick=()=>{endChallenge('도전 종료');stopChallengeAudio();$('infiniteMode').hidden=true;$('menu').hidden=false;syncAudio();info()};window.addEventListener('pagehide',()=>{if(challenge?.running&&challenge.elapsed>=CHALLENGE_SECONDS)saveChallengeBest()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&challenge?.running)endChallenge('도전 중단')});
 // Online ranking: separate local identity, never export authentication token with game save.
-const RANK_API='https://script.google.com/macros/s/AKfycbyvo-p5EHzAb8m3vYgHHyOqxxRjWvROrxpHr6HRaN5nDd25EqNkj0axYKIuIwSZWs67YQ/exec';
+const RANK_API='https://script.google.com/macros/s/AKfycbyBIqjj4hiNtFCPzS1yPIcXIBo8Yyy4A7MyZiu_UhcME0pZ95vsEkt-07mfnRcLlyKX/exec';
 const PLAYER_KEY=KEY+'-ranking-player',PENDING_KEY=KEY+'-ranking-pending',RESET_KEY=KEY+'-ranking-reset';
 let player=null,registerReset=false,registerBusy=false,checkedName='',checkSerial=0,rankingCache=null,rankingAt=0,rankingRequest=null,rankingGeneration=0,scoreBusy=false,scorePending=null;
 function localGet(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
