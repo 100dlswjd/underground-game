@@ -15,7 +15,7 @@ function power(w){let n=w.drill,m=n<=12?.5+(n-1)*.5/11:n<=24?1+(n-12)*.35/12:n<=
 let start=power(v);
 while(d<9999.999&&t<86400){
 for(let k=0;k<200;k++){let best=null,score=0,old=power(v);for(const key of keys){let c=priceAt([key],v[key]);if(c>gold)continue;let w={...v,[key]:v[key]+1};let gain=key==='scanner'?Math.log(scanner(w.scanner)/scanner(v.scanner))*.5:Math.log(power(w)/old);if(gain/c>score){best=key;score=gain/c}}if(!best)break;gold-=priceAt([best],v[best]);v[best]++}
-let speed=power(v),dt=Math.min(100,(10000-d)/speed,86400-t,100/Math.max(speed,1e-100)),dist=speed*dt;d+=dist;t+=dt;gold+=dist*3*1.65**i*(1+3*Math.exp(-i/3))*4.49*(1+(d/10000)**2)*1.3*scanner(v.scanner)*gb/Math.min(b.manual,b.auto);
+let speed=Math.min(cap(i)*3,power(v)),dt=Math.min(100,(10000-d)/speed,86400-t,100/Math.max(speed,1e-100)),dist=speed*dt;d+=dist;t+=dt;gold+=dist*3*1.5**i*(1+Math.exp(-i/3))*Math.min(8,4.49*(1+(d/10000)**2))*1.3*scanner(v.scanner)*(1+Math.log1p(Math.log1p(gb-1)))/Math.min(b.manual,b.auto);
 }
 rows.push({planet:i+1,name:planets[i].name,seconds:t,depth:Math.round(d),start:+start.toPrecision(3),end:+power(v).toPrecision(3),scanner:v.scanner,drill:v.drill,motor:v.motor});if(d<9999.999)break;
 }return rows}
