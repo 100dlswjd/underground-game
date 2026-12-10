@@ -7,7 +7,7 @@
 
 별도의 설치나 회원가입 없이 PC 및 모바일 웹 브라우저에서 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-0.70-orange)
+![Version](https://img.shields.io/badge/version-0.71-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
@@ -19,7 +19,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 현재 버전 | DEMO 0.70 |
+| 현재 버전 | DEMO 0.71 |
 | 장르 | 클리커 / 방치형 / 성장형 / 미스터리 탐험 |
 | 최종 목표 | 13개 세계에서 각각 10,000m 탐사 후 자유롭게 반복 성장 |
 | 전체 탐사 깊이 | 130,000m |
@@ -394,7 +394,7 @@ underground-game/
 
 ## 📌 개발 현황
 
-현재 DEMO 0.70 소스가 공개되어 있으며, 경제 밸런스, 실제 완주 시간, 모바일 호환성 및 저장 안정성은 추가 플레이 테스트가 필요합니다.
+현재 DEMO 0.71 소스가 공개되어 있으며, 경제 밸런스, 실제 완주 시간, 모바일 호환성 및 저장 안정성은 추가 플레이 테스트가 필요합니다.
 
 Google AdSense 광고 로딩 스크립트는 현재 비활성화되어 있습니다. 사이트 소유권 확인용 메타 정보는 유지됩니다. 게임 보상은 광고와 연동되지 않습니다.
 
@@ -572,3 +572,9 @@ Google AdSense 광고 로딩 스크립트는 현재 비활성화되어 있습니
 - 최초 굴착 안내를 로컬 저장하고 기존 버튼 및 콤보 문구 숨김.
 - 구매 가능 장비 강조, 비활성 가격 및 MAX 표시 개선.
 - 기존 굴착 밸런스 유지.
+
+
+## v0.71
+
+- 모바일 브라우저 터치 하이라이트 제거.
+- 설정 버튼을 상단 정보창 오른쪽으로 이동하고 설정 패널을 정보창 아래에 표시.
