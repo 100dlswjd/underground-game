@@ -78,7 +78,7 @@ const MAIN_MANUAL_MAX=10000,MAIN_AUTO_MAX=10000;
 const expeditionResistance=i=>Math.exp(.6*i);
 const expeditionPace=i=>10000/(i<5?180:i<10?300:i<20?480:i<30?720:i<40?1080:i<49?1500:2400);
 const firstExploreLimited=()=>!s.clearedPlanets.includes(currentPlanet());
-const replayEndgame=()=>!firstExploreLimited()&&currentPlanet()===LAST_PLANET&&s.clearedPlanets.includes(LAST_PLANET);const miningRateLimit=()=>firstExploreLimited()?expeditionPace(currentPlanet())*3:replayEndgame()?100:Infinity;const mainAutoLimit=()=>Math.min(MAIN_AUTO_MAX,miningRateLimit());
+const replayEndgame=()=>!firstExploreLimited()&&s.clearedPlanets.includes(LAST_PLANET);const miningRateLimit=()=>firstExploreLimited()?expeditionPace(currentPlanet())*3:replayEndgame()?Math.min(10000,100*Math.pow(1.5,LAST_PLANET-currentPlanet())):Infinity;const mainAutoLimit=()=>Math.min(MAIN_AUTO_MAX,miningRateLimit());
 function expeditionBonus(type,v=s){let relic=type==='manual'?relicEffect('tooth',1.25)-1:0;if(type==='auto')for(const [id,m] of [['core',1.25],['sandtime',2],['storm',3],['gravity',5],['infinite',10]])if(has(id))relic+=relicEffect(id,m)-1;const aux=auxMultiplier(type,v)-1;return 1+Math.log1p(Math.max(0,relic))*1.2+Math.log1p(Math.max(0,aux))*1.5+Math.log1p(Math.max(0,achBonus(type)+worldBonus(type)-1+(type==='manual'?achBonus('worldManual'):0)+expFactor(type,v)-1));}
 const expeditionStep=lv=>Math.exp(.005*(Math.floor(Math.max(0,lv)/10)*10+Math.floor(Math.max(0,lv)/100)*8));
 const expeditionTarget=i=>120*i;
