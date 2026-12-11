@@ -537,6 +537,8 @@ async function flushProgress(exit=false){
  try{
   const snapshot=progressSnapshot();
   const response=await rankingApi('progress',{id:p.id,token:p.token,snapshot},exit);
+  if(response.progress===true&&['AUTH_FAILED','AUTH_CHANGED','INVALID_PROGRESS'].includes(response.code)){progressRetryAt=Date.now()+PROGRESS_PERIOD;return}
+  if(response.progress===true&&response.code==='RATE_LIMIT'){progressPending=true;progressRetryAt=Date.now()+Math.max(1000,Math.min(PROGRESS_RETRY,Number(response.retryAfterMs)||5000));return}
   if(response.ok!==true||response.progress!==true)throw Error('progress rejected');
   progressRetryAt=0;
  }catch(e){
