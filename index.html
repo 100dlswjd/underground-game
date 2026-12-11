@@ -526,7 +526,9 @@ function requestProgress(reason){
 }
 async function flushProgress(exit=false){
  if(!progressPending||progressBusy)return;
- if(!validPlayer(player)){progressPending=false;progressUrgent=false;return}
+ const stored=localGet(PLAYER_KEY);
+ let ownSave=false;try{ownSave=localStorage.getItem(KEY)===saveBaseline}catch(e){}
+ if(!validPlayer(player)||!validPlayer(stored)||stored.id!==player.id||stored.token!==player.token||!storageOK||saveBlocked||!ownSave){progressPending=false;progressUrgent=false;return}
  if(!progressEligible()){if(!exit)progressSchedule(2000);return}
  if(document.hidden&&!exit)return;
  const p=player;
