@@ -7,7 +7,18 @@
 function doPost(e) {
   var p;
   try { p = JSON.parse(e.postData.contents); } catch (_) { return legacyDoPost_(e); }
-  if (!p || p.action !== 'replaceAccount') return legacyDoPost_(e);
+  if (!p) return legacyDoPost_(e);
+  if (p.action === 'progress') {
+    try { return transferJson_(progressUpdate_(p)); }
+    catch (_) { return transferJson_({ok:false,progress:true,code:'SERVER_ERROR'}); }
+  }
+  if (p.action === 'reset') {
+    var response=legacyDoPost_(e);
+    try { if(JSON.parse(response.getContent()).ok===true) progressResetCleanup_(p); }
+    catch (_) { console.warn('Progress reset cleanup failed; next authenticated report will replace old summary.'); }
+    return response;
+  }
+  if (p.action !== 'replaceAccount') return legacyDoPost_(e);
   try { return transferJson_(replaceAccount_(p)); }
   catch (_) { return transferJson_({ok:false, transfer:true, definitive:false, message:'계정 이전 결과 확인 필요. 같은 요청으로 다시 시도하세요.'}); }
 }
@@ -65,10 +76,16 @@ function replaceAccount_(p) {
     if(!transferSameRow_(target,currentTarget))return transferReject_('불러올 계정이 변경되었습니다.');
     if(currentOld&&!transferSameRow_(old,currentOld))return transferReject_('기존 계정이 변경되었습니다.');
     var cache=CacheService.getScriptCache();
-    cache.remove('ranking100');
+    transferClearRankingCache_(cache);
     if(currentOld) { sheet.deleteRow(currentOld.row); SpreadsheetApp.flush(); }
-    cache.remove('ranking100');
+    transferClearRankingCache_(cache);
     // Already absent is an idempotent success; no other row is touched.
     return {ok:true,transfer:true,deletedId:p.id,targetId:p.targetId};
   } finally { lock.releaseLock(); }
+}
+
+function transferClearRankingCache_(cache) {
+  var keys=['ranking100','ranking100_v115'];
+  if(typeof CACHE_KEY==='string'&&keys.indexOf(CACHE_KEY)<0)keys.push(CACHE_KEY);
+  keys.forEach(function(k){cache.remove(k);});
 }
