@@ -5,24 +5,22 @@ const assert=require('node:assert/strict');
 const items=Array.from({length:30},(_,i)=>[['drill','motor'][i]??String(i),'','',20]);
 const m=new Function('dec','PLANETS','items',
   'const LEVEL_LIMIT=10000; let s={}; const actualBonus=()=>1e6,auxMultiplier=()=>100;'+
-  ex('const equipmentUnlockPlanets=','const clockOn=')+
+  ex('const equipmentPurchaseTiers=','const clockOn=')+
   ex('const EXPEDITION_LEVELS_PER_PLANET=','function expeditionBonus')+
   ex('function expeditionLoot','function boundedMiningGold')+
   ex('const priceAt=','const cost=it=>')+
   ex('const CHALLENGE_SECONDS=','function challengeAddWork')+
-  'return {challengePowers,challengeDepth,equipmentUnlockPlanets,unlocked,setState:v=>{s=v},averageEquipmentLevel,price:priceAt,expeditionLoot,expeditionRate,expeditionStep,scannerFactor,expeditionReplayFactor,expeditionUnitGold,expeditionResistance}'
+  'return {challengePowers,challengeDepth,equipmentPurchaseTiers,setState:v=>{s=v},averageEquipmentLevel,price:priceAt,expeditionLoot,expeditionRate,expeditionStep,scannerFactor,expeditionReplayFactor,expeditionUnitGold,expeditionResistance}'
 )(x=>x,Array(50).fill(null),items);
-for(const [planet,expected] of [[1,3],[9,26],[10,30]]){
-  m.setState({planet:planet-1});
-  assert.equal(items.filter(m.unlocked).length,expected);
-}
-m.setState({planet:0,highestVisitedPlanet:8,'29':100});
-assert.equal(m.unlocked(items[29]),true);
-assert.equal(m.unlocked(items[28]),false);
+m.setState({'29':100});
 assert.equal(m.averageEquipmentLevel(),100/30);
 assert.ok(m.price(items[29],0)>m.price(items[0],0));
-m.setState({planet:0,highestVisitedPlanet:9});
-assert.equal(items.filter(m.unlocked).length,30);
+for(const item of [items[0],items[29]]){
+  for(let lv=1;lv<9999;lv++) assert.ok(m.price(item,lv+1)>m.price(item,lv),String(lv));
+}
+for(const step of [m.expeditionStep,m.scannerFactor]){
+  for(let lv=1;lv<10000;lv++) assert.ok(step(lv+1)>step(lv),String(lv));
+}
 const maxed=Object.fromEntries(items.map(([key])=>[key,10000]));
 m.setState(maxed);
 const challenge=m.challengePowers();
