@@ -7,7 +7,7 @@
 
 별도의 설치나 회원가입 없이 PC 및 모바일 웹 브라우저에서 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-1.13-orange)
+![Version](https://img.shields.io/badge/version-1.16-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
@@ -19,7 +19,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 현재 버전 | DEMO 1.13 |
+| 현재 버전 | DEMO 1.16 (서버 배포 필요) |
 | 장르 | 클리커 / 방치형 / 성장형 / 미스터리 탐험 |
 | 최종 목표 | 50개 세계에서 각각 10,000m 탐사 후 자유롭게 반복 성장 |
 | 전체 탐사 깊이 | 500,000m |
@@ -27,7 +27,13 @@
 | 지원 환경 | PC 및 모바일 웹 브라우저 |
 | 플레이 시간 | 1~50행성 혼합 채굴 약 10시간 (새 게임 자동 플레이 검증) |
 
-## v1.13 변경 사항 (현재)
+## v1.16 변경 사항 (서버 배포 필요)
+
+- 다른 계정의 세이브를 불러올 때 명시적 삭제 확인 후 기존 계정과 불러올 계정을 서버에서 인증합니다. 기존 계정 및 랭킹 삭제, 닉네임 해제, 응답 유실 시 같은 요청 재시도 기능을 추가합니다.
+- 서로 다른 계정의 탐사/업적/최고기록을 병합하지 않습니다. 동일 계정 및 계정 없는 세이브의 기존 복원 규칙은 유지합니다.
+- [서버 적용 가이드](server/ACCOUNT-TRANSFER.md) 및 [Apps Script 패치](server/account-transfer.gs). JS 구문 검사와 가상 서버 6개 시나리오 통과. 실제 서버 및 브라우저 통합 테스트 미완료. 서버 검증 및 배포 전에 이 브랜치를 운영 환경에 병합하지 마세요.
+
+## v1.13 변경 사항
 
 - 초기화 인증 토큰을 기존 UUID 두 개 연결 형식으로 복구.
 - 내부 확인창 유지. 구문 및 토큰 형식 검사 완료, 서버 동작 미검증.
