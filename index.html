@@ -446,9 +446,12 @@ $('resume').onclick=start;$('travel').onclick=travel;$('new').onclick=async()=>{
    if(!verified.ok)throw Error('불러올 온라인 계정 인증에 실패했습니다.');
    if(generation!==transferGeneration)return;
    if(replacing){
+    const capabilities=await rankingApi('version');
+    if(capabilities.ok!==true||!Array.isArray(capabilities.features)||!capabilities.features.includes('replaceAccount'))throw Error('랭킹 서버 업데이트가 확인되지 않았습니다. 기존 계정은 유지됩니다.');
+    if(generation!==transferGeneration)return;
     if(!journal){journal={raw,old:{id:old.id,token:old.token,nickname:old.nickname}};if(!localPut(TRANSFER_KEY,journal)){journal=null;throw Error('이전 복구 정보를 저장할 공간이 부족합니다. 기존 계정은 유지됩니다.')}}
     const result=await rankingApi('replaceAccount',{id:old.id,token:old.token,targetId:imported.id,targetToken:imported.token});
-    if(result.transfer!==true)throw Error('랭킹 서버의 계정 이전 기능을 확인할 수 없습니다. 서버 업데이트 후 다시 시도하세요.');
+    if(result.transfer!==true){if(result.code==='UNKNOWN_ACTION'&&result.definitive===true){if(!localPut(TRANSFER_KEY,null))throw Error('복구 상태 저장 실패');journal=null}throw Error('랭킹 서버의 계정 이전 기능을 확인할 수 없습니다. 서버 업데이트 후 다시 시도하세요.')}
     if(!result.ok){if(result.definitive===true){if(!localPut(TRANSFER_KEY,null))throw Error('복구 상태 저장 실패');journal=null}throw Error(result.message||'기존 계정 삭제 실패')}
     if(result.targetId!==imported.id||result.deletedId!==old.id)throw Error('계정 이전 응답 불일치');
    }
