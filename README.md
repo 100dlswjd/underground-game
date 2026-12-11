@@ -7,7 +7,7 @@
 
 별도의 설치나 회원가입 없이 PC 및 모바일 웹 브라우저에서 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-1.09-orange)
+![Version](https://img.shields.io/badge/version-1.10-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
@@ -19,7 +19,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 현재 버전 | DEMO 1.09 |
+| 현재 버전 | DEMO 1.10 |
 | 장르 | 클리커 / 방치형 / 성장형 / 미스터리 탐험 |
 | 최종 목표 | 50개 세계에서 각각 10,000m 탐사 후 자유롭게 반복 성장 |
 | 전체 탐사 깊이 | 500,000m |
@@ -27,7 +27,14 @@
 | 지원 환경 | PC 및 모바일 웹 브라우저 |
 | 플레이 시간 | 강화, 무작위 보상, 조작 방식에 따라 달라짐 (현재 버전 실측 전) |
 
-## v1.09 변경 사항 (현재)
+## v1.10 변경 사항 (현재)
+
+- 상자 10개 빠른 개봉 삭제, 기존 개별 룰렛 유지.
+- 룰렛 골드 및 강화 보상 설명을 실제 지급량과 일치시킴.
+- 1.09 상자 획득률 및 피버 밸런스 유지.
+- JS 구문 검사 완료. 실제 모바일 및 배포 미검증.
+
+## v1.09 변경 사항
 
 - 상자 기본 획득률 90% 감소, 이전 행성은 내구력 비율 ×0.8 적용.
 - 상자/신화 피버 지속시간 보너스 제곱근 적용, 굴착 배율 유지.
