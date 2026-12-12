@@ -7,10 +7,17 @@
 
 별도의 설치나 회원가입 없이 PC 및 모바일 웹 브라우저에서 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-1.40-orange)
+![Version](https://img.shields.io/badge/version-1.41-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
+
+## DEMO 1.41 — 전체 행성 렌더링 최적화
+
+- 신규 행성 배경·굴착 이모지를 2배 해상도 이미지로 캐싱하고 반복 지층 타일 및 배경 그라데이션 재사용. 캐시는 최대 크기를 제한하여 메모리 누적 방지.
+- 평상시 비스파크 파티클 중 약 20%를 행성 이모지로, 나머지는 행성 색상 입자로 렌더링. 화면 밖 입자 생략.
+- 프레임 간격과 렌더링 시간을 기준으로 그래픽 품질 5단계 자동 조절. 연속 저성능 측정 시 낮추고 안정적일 때 점진적으로 복구. 피버 및 큰 발동 연출은 최대한 유지.
+- 기존 굴착·보상·강화·환생·랭킹 공식 변경 없음. 렌더링 헬퍼 테스트 추가.
 
 ## DEMO 1.40 — 유물 등급 색상 통일
 
@@ -37,7 +44,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 현재 버전 | DEMO 1.40 |
+| 현재 버전 | DEMO 1.41 |
 | 장르 | 클리커 / 방치형 / 성장형 / 미스터리 탐험 |
 | 최종 목표 | 50행성 10,000m 굴착으로 캠페인 엔딩을 열고, 이후 자유롭게 반복 성장 |
 | 전체 탐사 깊이 | 500,000m |
