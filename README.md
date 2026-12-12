@@ -7,10 +7,16 @@
 
 별도의 설치나 회원가입 없이 PC 및 모바일 웹 브라우저에서 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-1.54-orange)
+![Version](https://img.shields.io/badge/version-1.55-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
+
+## DEMO 1.55 — 환생 업적 및 장비 수집 기록
+
+- 환생 1/5/10/25/50/100/250/500/1,000회 업적 9종에 골드·수동·자동 굴착 영구 보너스 추가. 누적 최대 +100%이며 환생 능력 강화 배율에 합산합니다. 기존 환생 횟수도 자동 반영합니다.
+- 장비 수집 기록을 실제 장비 레벨과 분리하여 환생·행성 이동·저장 및 불러오기 시 유지합니다. 기존 전체 수집 업적은 30종으로 복원하며 일부 기록만 남은 경우 확인 가능한 최소 수집 수만 복원합니다.
+- 환생 시 실제 장비 레벨 초기화, 환생 포인트 비용, 랭킹 도전 계산식 및 Apps Script 전송 규격은 유지합니다.
 
 ## DEMO 1.54 — 환생 능력 강화 밸런스
 
@@ -73,7 +79,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 현재 버전 | DEMO 1.54 |
+| 현재 버전 | DEMO 1.55 |
 | 장르 | 클리커 / 방치형 / 성장형 / 미스터리 탐험 |
 | 최종 목표 | 50행성 10,000m 굴착으로 캠페인 엔딩을 열고, 이후 자유롭게 반복 성장 |
 | 전체 탐사 깊이 | 500,000m |
