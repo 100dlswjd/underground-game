@@ -7,10 +7,20 @@
 
 별도의 설치나 회원가입 없이 PC 및 모바일 웹 브라우저에서 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-1.52-orange)
+![Version](https://img.shields.io/badge/version-1.54-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
+
+## DEMO 1.54 — 환생 능력 강화 밸런스
+
+- 모든 환생 능력 강화 최초 비용 10P, 5레벨마다 +10P. 골드 +3%, 수동/자동 굴착 및 상자 보상 +2%로 조정. 다른 증가량·특성 가격·환생 보상은 유지.
+- 이전 세이브는 능력 강화에 투자한 포인트만 1회 반환합니다. 정상 구매한 특성, 누적 포인트, 환생 횟수, 회차 진행도 및 무료 재분배 사용 여부는 유지합니다.
+- Apps Script 추가 변경 없음. 환생 비용과 효과 및 세이브 이전 회귀 테스트 통과.
+
+## DEMO 1.53 — 일괄 강화
+
+- 한 번 클릭하면 현재 분류의 보유 장비를 각각 한 번 강화합니다. 길게 누르면 기존 최저 비용 우선 연속 강화 유지.
 
 ## DEMO 1.52 — 환생 대응 운영 통계
 
@@ -63,7 +73,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 현재 버전 | DEMO 1.52 |
+| 현재 버전 | DEMO 1.54 |
 | 장르 | 클리커 / 방치형 / 성장형 / 미스터리 탐험 |
 | 최종 목표 | 50행성 10,000m 굴착으로 캠페인 엔딩을 열고, 이후 자유롭게 반복 성장 |
 | 전체 탐사 깊이 | 500,000m |
