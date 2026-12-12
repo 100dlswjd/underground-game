@@ -7,10 +7,17 @@
 
 별도의 설치나 회원가입 없이 PC 및 모바일 웹 브라우저에서 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-1.55-orange)
+![Version](https://img.shields.io/badge/version-1.56-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
+
+## DEMO 1.56 — 환생 기록 및 굴착 HUD 수정
+
+- 획득 광석 목록의 스크롤바만 숨기고 터치·휠 스크롤은 유지합니다.
+- 행성 최단 기록을 환생·재탐사·저장 및 불러오기에서 보존합니다. 완료된 세이브와 호환되는 로컬 백업, 같은 계정의 불러오기에서 남은 시간을 복구하고 더 짧은 값을 유지합니다. 확인할 수 없는 과거 시간은 추정하지 않습니다.
+- 현재 환생 회차의 행성 해금과 역대 탐사 기록을 구분하고, 불러오기 시 이전 회차의 해금으로 건너뛰는 문제를 수정합니다. 최종 클리어 화면은 현재 회차 50행성 완료 기준입니다.
+- 환생 및 계정 초기화 시 DEL·무한 루프의 런타임 재사용 타이머를 초기화합니다. 실제 강화/보상/랭킹 공식과 Apps Script 규격은 유지합니다.
 
 ## DEMO 1.55 — 환생 업적 및 장비 수집 기록
 
@@ -79,7 +86,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 현재 버전 | DEMO 1.55 |
+| 현재 버전 | DEMO 1.56 |
 | 장르 | 클리커 / 방치형 / 성장형 / 미스터리 탐험 |
 | 최종 목표 | 50행성 10,000m 굴착으로 캠페인 엔딩을 열고, 이후 자유롭게 반복 성장 |
 | 전체 탐사 깊이 | 500,000m |
