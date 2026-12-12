@@ -7,10 +7,22 @@
 
 별도의 설치나 회원가입 없이 PC 및 모바일 웹 브라우저에서 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-1.50-orange)
+![Version](https://img.shields.io/badge/version-1.52-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
+
+## DEMO 1.52 — 환생 대응 운영 통계
+
+- 현재 해금 행성과 역대 최고 방문 행성을 분리하여 환생 후 정상 진행 요약이 서버 검증에서 거부되는 문제를 수정합니다.
+- 환생 횟수·획득/사용/보유 포인트·회차 클리어·확인 가능한 최고 평균 장비 레벨·일반 유물 통계·MAX 수를 수집합니다.
+- 역대 확인 최고 평균 장비 레벨은 세이브에 유지되며 랭킹전 계산에는 적용하지 않습니다. 이전에 소실된 장비 레벨을 임의로 복원하지 않습니다.
+- Apps Script `server/player-progress.gs`를 교체하고 `setupProgressDashboard`를 실행한 뒤 기존 웹 앱 배포를 새 버전으로 업데이트해야 합니다. [배포 안내](server/PROGRESS-UPDATE.md).
+- 기존 랭킹 A:F 및 진행 G:W의 위치를 보존하고 X:AI에 상세 통계를 추가합니다. 구버전 클라이언트 호환. 실제 서버 배포는 별도입니다.
+
+## DEMO 1.51 — 굴착 화면 정리
+
+- [DEL]과 무한 루프의 상시 HUD 제거, 발동 효과 및 계산 유지. 무한 굴착 도전 명칭을 랭킹 도전으로 변경.
 
 ## DEMO 1.50 — 집중 강화 기준 행성 내구도 보정
 
@@ -51,7 +63,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 현재 버전 | DEMO 1.50 |
+| 현재 버전 | DEMO 1.52 |
 | 장르 | 클리커 / 방치형 / 성장형 / 미스터리 탐험 |
 | 최종 목표 | 50행성 10,000m 굴착으로 캠페인 엔딩을 열고, 이후 자유롭게 반복 성장 |
 | 전체 탐사 깊이 | 500,000m |
