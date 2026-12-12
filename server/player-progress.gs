@@ -136,7 +136,7 @@ function setupProgressDashboard() {
       ['환생 · 장기 성장','집계'],
       ['상세 통계 수집 유저','=COUNT(players!X2:X)'],
       ['환생 경험 유저','=COUNTIF(players!X2:X,">0")'],
-      ['환생 경험 비율','=IFERROR(B25/B24,0)'],
+      ['환생 경험 비율','=IFERROR(B24/B23,0)'],
       ['전체 환생 횟수','=SUM(players!X2:X)'],
       ['누적 획득 환생 포인트','=SUM(players!Y2:Y)'],
       ['사용 환생 포인트','=SUM(players!Z2:Z)'],
@@ -164,10 +164,10 @@ function setupProgressDashboard() {
     sh.getRange('B6').setNumberFormat('0.00');
     sh.getRange('B8').setNumberFormat('0.0%');
     sh.setColumnWidth(1,290);sh.setColumnWidth(2,390);sh.setFrozenRows(1);
-    sh.getRange('A23:B23').setBackground('#202631').setFontColor('#ffffff').setFontWeight('bold');
-    sh.getRange('A38:B38').setBackground('#202631').setFontColor('#ffffff').setFontWeight('bold');
-    sh.getRange('B26').setNumberFormat('0.0%');
-    sh.getRange('B31:B34').setNumberFormat('0.00');
+    sh.getRange('A22:B22').setBackground('#202631').setFontColor('#ffffff').setFontWeight('bold');
+    sh.getRange('A37:B37').setBackground('#202631').setFontColor('#ffffff').setFontWeight('bold');
+    sh.getRange('B25').setNumberFormat('0.0%');
+    sh.getRange('B30:B33').setNumberFormat('0.00');
     players.getRange('G1:AI1').setFontWeight('bold').setBackground('#e1ecf6');
     players.hideColumns(PROGRESS_BASE_LAST_);
     SpreadsheetApp.flush();
