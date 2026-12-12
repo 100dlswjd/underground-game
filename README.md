@@ -7,10 +7,16 @@
 
 별도의 설치나 회원가입 없이 PC 및 모바일 웹 브라우저에서 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-1.38-orange)
+![Version](https://img.shields.io/badge/version-1.39-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
+
+## DEMO 1.39 — 시간형 유물 HUD
+
+- 굴착 화면 바로 아래에 [DEL] (20초) 및 무한 루프 (60초) 재사용 게이지 추가. 실제 발동 시 강조 연출, 준비 완료 후에는 굴착 또는 일반 피버 종료 시 확률 판정.
+- 환생 특성 시간의 지배자도 동일한 재사용 게이지에 반영. 멈춰버린 시계는 기존 시계 HUD 유지, 모터 미장착 대기 상태 표시 개선.
+- 보유한 시간형 능력만 표시하며 기존 능력치 및 발동 조건은 변경하지 않음.
 
 ## DEMO 1.38 — 환생 연구소
 
@@ -26,7 +32,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 현재 버전 | DEMO 1.38 |
+| 현재 버전 | DEMO 1.39 |
 | 장르 | 클리커 / 방치형 / 성장형 / 미스터리 탐험 |
 | 최종 목표 | 50행성 10,000m 굴착으로 캠페인 엔딩을 열고, 이후 자유롭게 반복 성장 |
 | 전체 탐사 깊이 | 500,000m |
