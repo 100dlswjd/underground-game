@@ -7,10 +7,15 @@
 
 별도의 설치나 회원가입 없이 PC 및 모바일 웹 브라우저에서 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-1.39-orange)
+![Version](https://img.shields.io/badge/version-1.40-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
+
+## DEMO 1.40 — 유물 등급 색상 통일
+
+- 멈춰버린 시계(전설) HUD는 금색, [DEL] 및 무한 루프(신화)는 붉은색으로 유물 도감의 실제 등급 색상을 참조합니다. 유물이 아닌 환생 특성 단독 표시는 기존 보라색 유지.
+- 발동·충전 중 색상은 등급 기준으로 통일. 기존 피버 연출, 파티클, 능력치 및 발동 조건은 변경하지 않음.
 
 ## DEMO 1.39 — 시간형 유물 HUD
 
@@ -32,7 +37,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 현재 버전 | DEMO 1.39 |
+| 현재 버전 | DEMO 1.40 |
 | 장르 | 클리커 / 방치형 / 성장형 / 미스터리 탐험 |
 | 최종 목표 | 50행성 10,000m 굴착으로 캠페인 엔딩을 열고, 이후 자유롭게 반복 성장 |
 | 전체 탐사 깊이 | 500,000m |
