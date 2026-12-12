@@ -553,8 +553,9 @@ function recordTimesFromSave(v){
   for(const n of [t.previous,t.seconds])if(validClearSeconds(n))out[t.id]=validClearSeconds(out[t.id])?Math.min(out[t.id],n):n;
  }
  // A saved completed expedition has a genuine measured time, even before the result snapshot existed.
- const p=PLANETS[v.planet];
- if(p&&v.depth===p.end&&validClearSeconds(v.seconds))out[p.id]=validClearSeconds(out[p.id])?Math.min(out[p.id],v.seconds):v.seconds;
+ const p=typeof v.planetId==='string'?PLANETS.find(p=>p.id===v.planetId):PLANETS[v.planet];
+ const complete=p&&(typeof v.planetId==='string'&&Number.isFinite(v.planetLocalDepth)?v.planetLocalDepth===10000:v.depth===p.end);
+ if(complete&&validClearSeconds(v.seconds))out[p.id]=validClearSeconds(out[p.id])?Math.min(out[p.id],v.seconds):v.seconds;
  return out
 }
 function normalizePlanetRecords(f,v){
@@ -562,7 +563,7 @@ function normalizePlanetRecords(f,v){
  f.planetBestTimes=mergePlanetBestTimes(v.planetBestTimes);
  const t=v.planetClearResult,p=PLANETS[f.planet];
  f.planetClearResult=null;
- if(f.depth!==p.end)return;
+ if(f.depth!==p.end){f.planetBestTimes=recordTimesFromSave(v);return}
  if(!t||t.id!==p.id||!validClearSeconds(t.seconds)||t.seconds!==f.seconds){
   recordPlanetClear(f,f.planet,true);return
  }
