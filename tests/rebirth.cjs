@@ -4,8 +4,8 @@ const source=require('node:fs').readFileSync(require('node:path').join(__dirname
 const start=source.indexOf('const RB_STATS='),end=source.indexOf('let rbBusy=false;',start);
 assert.ok(start>=0&&end>start);
 const api=new Function('let s={rb:{levels:{},traits:[]}};'+source.slice(start,end)+
- 'return {RB_STATS,RB_TRAITS,rbFresh,rbReward,rbCost,rbLevelCost,rbSpent,rbNormalize,rbAdvance,rbFactor,rbDuration,rbBalance,rbTitle}')();
-const {RB_STATS,RB_TRAITS,rbFresh,rbReward,rbCost,rbLevelCost,rbSpent,rbNormalize,rbAdvance,rbFactor,rbDuration,rbBalance,rbTitle}=api;
+ 'return {RB_STATS,RB_TRAITS,rbFresh,rbReward,rbCost,rbLevelCost,rbSpent,rbNormalize,rbAdvance,rbFactor,rbDuration,rbBalance,rbTitle,rbAchievementPct}')();
+const {RB_STATS,RB_TRAITS,rbFresh,rbReward,rbCost,rbLevelCost,rbSpent,rbNormalize,rbAdvance,rbFactor,rbDuration,rbBalance,rbTitle,rbAchievementPct}=api;
 assert.deepEqual([0,19,20,25,30,35,40,45,50].map(rbReward),[0,0,10,15,22,32,45,65,100]);
 for(let i=20;i<50;i++)assert.ok(rbReward(i+1)>rbReward(i));
 for(const d of RB_STATS){let sum=0;for(let lv=0;lv<100;lv++){assert.equal(rbLevelCost(d,lv),sum);sum+=rbCost(d,lv)}}
@@ -20,7 +20,7 @@ assert.deepEqual([0,4,5,9,10,49,99].map(l=>rbCost(RB_STATS[0],l)),[10,10,20,20,3
 assert.deepEqual([0,5,7,10,20,50,100].map(l=>rbLevelCost(RB_STATS[0],l)),[0,50,90,150,500,2750,10500]);
 assert.deepEqual(RB_TRAITS.map(d=>d[3]),[20,30,50,75,100,200,300]);
 r.earned=100;r.count=1;r.levels.gold=5;r.traits.push('legacy');
-assert.equal(rbSpent(r),70);assert.equal(rbBalance({rb:r}),30);assert.equal(rbFactor('gold',{rb:r}),1.15);
+assert.equal(rbSpent(r),70);assert.equal(rbBalance({rb:r}),30);assert.equal(rbFactor('gold',{rb:r}),1.16);
 assert.equal(rbFactor('auto',{rb:{levels:{auto:10}}}),1.2);
 assert.equal(rbFactor('manual',{rb:{levels:{manual:10}}}),1.2);
 assert.equal(rbFactor('reward',{rb:{levels:{reward:10}}}),1.2);
@@ -48,4 +48,32 @@ for(const points of [10,15,22,32,45,65,100,1000,10000]){
  let lv=0;while(rbLevelCost(RB_STATS[0],lv+1)<=points)lv++;
  assert.ok(rbLevelCost(RB_STATS[0],lv)<=points&&rbLevelCost(RB_STATS[0],lv+1)>points);
 }
-console.log('Rebirth formula, point budget, migration and cycle progression checks passed.');
+// Milestone rewards are additive, independent of point spending and retained after respec.
+assert.deepEqual([0,1,4,5,10,25,50,100,250,500,1000,2000].map(count=>rbAchievementPct({rb:{count}})),[0,1,1,3,6,10,15,25,40,60,100,100]);
+assert.equal(rbFactor('gold',{rb:{count:100,levels:{gold:20}}}),1.85);
+assert.equal(rbFactor('auto',{rb:{count:100,levels:{auto:20}}}),1.65);
+assert.equal(rbFactor('manual',{rb:{count:100,levels:{}}}),1.25);
+assert.equal(rbFactor('relic',{rb:{count:100,levels:{relic:20}}}),1.2);
+assert.equal(rbFactor('gold',{rb:{...loaded,levels:{},traits:[]}}),1.01);
+// Exercise actual collection history helpers with representative equipment definitions.
+const equipStart=source.indexOf('const EQUIPMENT_COLLECTION_GROUPS='),equipEnd=source.indexOf('function equipmentSnapshot()',equipStart);
+assert.ok(equipStart>=0&&equipEnd>equipStart);
+const items=Array.from({length:30},(_,i)=>['k'+i]);
+const auxEquipment=Array.from({length:20},(_,i)=>['k'+(10+i),'',i<6?'동료':i<10?'지원':i<14?'행운':'특수']);
+const achSeries=[['equipmentOwned','','','','',[5,10,15,20,30]],['companionsOwned','','','','',[1,2,3,4,6]],['supportOwned','','','','',[1,2,3,4]],['luckOwned','','','','',[1,2,3,4]],['specialOwned','','','','',[1,2,3,4,6]]];
+const {equipmentCollectionIds,equipmentCollectedCount,syncEquipmentCollection}=new Function('items','auxEquipment','achSeries',source.slice(equipStart,equipEnd)+';return {equipmentCollectionIds,equipmentCollectedCount,syncEquipmentCollection}')(items,auxEquipment,achSeries);
+const full=syncEquipmentCollection({k0:1,achHidden:['allEquipment']});
+assert.equal(full.equipmentCollected.length,30);
+assert.equal(equipmentCollectedCount(full),30);
+const rankOnly=syncEquipmentCollection({k0:1,achRanks:{equipmentOwned:5}});
+assert.equal(equipmentCollectedCount(rankOnly),30);
+const partial=syncEquipmentCollection({k0:1,achRanks:{equipmentOwned:3}});
+assert.equal(equipmentCollectedCount(partial),15);assert.deepEqual(partial.equipmentCollected,['k0']);
+const first=syncEquipmentCollection({k0:1,k1:2,k2:1});
+const reborn=syncEquipmentCollection({k0:1,equipmentCollected:first.equipmentCollected,equipmentCollectionFloor:first.equipmentCollectionFloor});
+assert.equal(equipmentCollectedCount(reborn),3);
+reborn.k3=1;syncEquipmentCollection(reborn);assert.equal(equipmentCollectedCount(reborn),4);
+assert.equal(equipmentCollectedCount({k0:1}),1);
+assert.equal(equipmentCollectedCount({achRanks:{companionsOwned:5}},'동료'),6);
+assert.deepEqual(equipmentCollectionIds({equipmentCollected:['invalid','k1','k1'],k0:1}),['k0','k1']);
+console.log('Rebirth formulas, migration, achievement rewards and equipment collection checks passed.');
