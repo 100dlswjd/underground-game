@@ -7,10 +7,15 @@
 
 별도의 설치나 회원가입 없이 PC 및 모바일 웹 브라우저에서 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-1.56-orange)
+![Version](https://img.shields.io/badge/version-1.57-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
+
+## DEMO 1.57 — 장비 진화 표시 수정
+
+- 장비 진화 중 일반 강화 안내를 숨기고 진화 완료 문구를 한 번만 표시한 뒤 정상 강화 화면으로 복귀합니다.
+- 메인 화면의 중복 진화 알림 제거 및 진화 상태별 카드 배치 분리. 장비 강화 비용, 속도, 일괄 강화·몰빵 동작과 진화 연출 시간은 그대로 유지합니다.
 
 ## DEMO 1.56 — 환생 기록 및 굴착 HUD 수정
 
@@ -86,7 +91,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 현재 버전 | DEMO 1.56 |
+| 현재 버전 | DEMO 1.57 |
 | 장르 | 클리커 / 방치형 / 성장형 / 미스터리 탐험 |
 | 최종 목표 | 50행성 10,000m 굴착으로 캠페인 엔딩을 열고, 이후 자유롭게 반복 성장 |
 | 전체 탐사 깊이 | 500,000m |
