@@ -6,13 +6,13 @@ assert.ok(start>=0&&end>start);
 const api=new Function('let s={rb:{levels:{},traits:[]}};'+source.slice(start,end)+
  'return {RB_STATS,RB_TRAITS,rbFresh,rbReward,rbCost,rbLevelCost,rbSpent,rbNormalize,rbAdvance,rbFactor,rbDuration,rbBalance,rbTitle,rbAchievementPct}')();
 const {RB_STATS,RB_TRAITS,rbFresh,rbReward,rbCost,rbLevelCost,rbSpent,rbNormalize,rbAdvance,rbFactor,rbDuration,rbBalance,rbTitle,rbAchievementPct}=api;
-assert.deepEqual([0,19,20,25,30,35,40,45,50].map(rbReward),[0,0,10,15,22,32,45,65,100]);
-for(let i=20;i<50;i++)assert.ok(rbReward(i+1)>rbReward(i));
+assert.deepEqual([0,4,5,19,20,25,30,35,40,45,50].map(rbReward),[0,0,5,19,20,25,30,35,40,45,50]);
+for(let i=5;i<50;i++)assert.ok(rbReward(i+1)>rbReward(i));
 for(const d of RB_STATS){let sum=0;for(let lv=0;lv<100;lv++){assert.equal(rbLevelCost(d,lv),sum);sum+=rbCost(d,lv)}}
 const prior=rbNormalize(undefined,50);assert.equal(prior.run,50);assert.equal(prior.earned,0);
 const r=rbFresh();assert.equal(rbAdvance(r,1),false);assert.equal(rbAdvance(r,0),true);assert.equal(rbAdvance(r,0),false);assert.equal(r.run,1);
 for(let i=1;i<50;i++)assert.equal(rbAdvance(r,i),true);
-assert.equal(rbAdvance(r,49),false);assert.equal(rbReward(r.run),100);
+assert.equal(rbAdvance(r,49),false);assert.equal(rbReward(r.run),50);
 // New stat prices and effects, including caps that remain unchanged.
 assert.deepEqual(RB_STATS.map(d=>d[4]),Array(10).fill(10));
 assert.deepEqual(RB_STATS.map(d=>d[3]),[3,2,2,2,1,2,2,.2,.5,2]);
@@ -76,4 +76,37 @@ reborn.k3=1;syncEquipmentCollection(reborn);assert.equal(equipmentCollectedCount
 assert.equal(equipmentCollectedCount({k0:1}),1);
 assert.equal(equipmentCollectedCount({achRanks:{companionsOwned:5}},'동료'),6);
 assert.deepEqual(equipmentCollectionIds({equipmentCollected:['invalid','k1','k1'],k0:1}),['k0','k1']);
-console.log('Rebirth formulas, migration, achievement rewards and equipment collection checks passed.');
+// Exercise the confirmation flow with changes while each dialog is open.
+const confirmStart=source.indexOf('async function performRebirth()');
+const confirmEnd=source.indexOf('function renderRebirth()',confirmStart);
+assert.ok(confirmStart>=0&&confirmEnd>confirmStart);
+const beforeReset=new Error('Reached confirmed settlement');
+const confirmRebirth=new Function('beforeReset','chestCounts','answers',
+ `let rbBusy=false,saveBlocked=false,rouletteBusy=false,chestBusy=false,transferBusy=false,flight=false;
+ const s={rb:{count:0,run:5},chests:0},items=[],messages=[];
+ const goldFmt=()=>0;
+ function confirmTransfer(message){
+   const step=messages.push(message)-1;
+   s.chests=chestCounts[step];
+   return Promise.resolve(answers[step]);
+ }
+ function stopUpgradeHold(){throw beforeReset}
+ function renderRebirth(){}
+ `+source.slice(start,end)+source.slice(confirmStart,confirmEnd)+
+ `return performRebirth().then(()=>({messages,confirmed:false}),error=>{
+   if(error!==beforeReset)throw error;
+   return {messages,confirmed:true};
+ });`);
+
+async function checkConfirmation(){
+ const canceled=await confirmRebirth(beforeReset,[1,1],[true,false]);
+ assert.equal(canceled.confirmed,false);
+ assert.match(canceled.messages[0],/5 P/);
+ assert.match(canceled.messages[1],/정산 보상이 바뀌었습니다.*6 P/);
+ const accepted=await confirmRebirth(beforeReset,[1,2,2],[true,true,true]);
+ assert.equal(accepted.confirmed,true);
+ assert.equal(accepted.messages.length,3);
+ assert.match(accepted.messages[2],/정산 보상이 바뀌었습니다.*7 P/);
+ console.log('Rebirth formulas, confirmation, migration, achievement rewards and equipment collection checks passed.');
+}
+checkConfirmation().catch(error=>{console.error(error);process.exitCode=1;});

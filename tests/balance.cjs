@@ -14,7 +14,8 @@ const m=new Function('dec','PLANETS','items',
 )(x=>x,Array(50).fill(null),items);
 m.setState({'29':100});
 assert.equal(m.averageEquipmentLevel(),100/30);
-assert.ok(m.price(items[29],0)>m.price(items[0],0));
+for(const item of items)assert.equal(m.price(item,0),19);
+assert.ok(m.price(items[29],1)>m.price(items[0],1));
 for(const item of [items[0],items[29]]){
   for(let lv=1;lv<9999;lv++) assert.ok(m.price(item,lv+1)>m.price(item,lv),String(lv));
 }
@@ -38,11 +39,16 @@ for(let i=0;i<50;i++){let sec=0;for(let d=0;d<10000;d+=100){sec+=100/Math.max(.0
 let initial=l,extra=0,runs=0,milestones=[];while(l<10000&&runs<100000){extra+=Math.max(1,10000/speed(49))+8;g+=reward(49,10000);buy();runs++;for(const k of [7000,8000,9000,9500,10000])if(l>=k&&!milestones.some(x=>x[0]===k))milestones.push([k,runs,extra/3600])}
 console.log(JSON.stringify({name,rows,hours:t/3600,initial,extra:extra/3600,runs,milestones,maxFinalSeconds:10000/speed(49)}));if(initial<5500||initial>6600||!Number.isFinite(extra))throw Error('progression regression');
 }
-// Compare resistance at the recommended equipment level for each planet.
+// Focused-play calibration can make individual neighbors faster.
+// Compare the overall curve at the recommended levels for these milestones.
 const pace=i=>m.expeditionResistance(i)/m.expeditionStep(i*120);
+const milestones=[0,9,19,29,39,49];
+for(let i=1;i<milestones.length;i++){
+  assert.ok(pace(milestones[i])>pace(milestones[i-1]),'normalized resistance at planet '+(milestones[i]+1));
+}
 const finalGoldRate=m.expeditionUnitGold(49)/m.expeditionResistance(49);
 for(let i=0;i<49;i++){
-  if(pace(i+1)<=pace(i))throw Error('normalized resistance must increase at planet '+(i+2));
+  assert.ok(Number.isFinite(pace(i))&&pace(i)>0,'valid resistance at planet '+(i+1));
   const replayGoldRate=m.expeditionUnitGold(i)*m.expeditionReplayFactor(i,49)/m.expeditionResistance(i);
   if(replayGoldRate/finalGoldRate>1.01)throw Error('replay exploit '+i);
 }

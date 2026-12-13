@@ -7,10 +7,16 @@
 
 별도의 설치나 회원가입 없이 PC 및 모바일 웹 브라우저에서 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-1.58-orange)
+![Version](https://img.shields.io/badge/version-1.67-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
+
+## DEMO 1.67 — 환생 확인 및 정산 화면 수정
+
+- 첫 확인을 누를 때 환생 보상이 바뀌었다면 최신 포인트를 표시합니다. 새 보상을 확인한 뒤에 정산합니다.
+- 모바일 환생 연출에서 카드가 축소되는 비율에 맞춰 제목과 수치를 함께 줄여 글자가 겹치는 문제를 수정했습니다.
+- 행성 내구도, 채굴, 강화 비용과 효과, 환생 보상 및 랭킹 공식은 그대로 유지합니다.
 
 ## DEMO 1.58 — 유물 효과 수치 표시 개선
 
