@@ -7,10 +7,16 @@
 
 별도의 설치나 회원가입 없이 PC 및 모바일 웹 브라우저에서 플레이할 수 있습니다.
 
-![Version](https://img.shields.io/badge/version-1.67-orange)
+![Version](https://img.shields.io/badge/version-1.89-orange)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Platform](https://img.shields.io/badge/platform-Web-blue)
+
+## DEMO 1.89 — 랭킹 상단 및 버전 표시 개선
+
+- 좁은 브라우저에서도 랭킹 상단 버튼을 한 줄로 유지하고 글자와 여백을 가용 폭에 맞게 조절합니다.
+- 메뉴 하단, 브라우저 제목, 진행 정보 전송 버전을 game-version 메타 태그 기준으로 통일합니다.
+- 랭킹 화면 스크롤바 숨김을 보강했습니다. 게임 밸런스는 유지합니다.
 
 ## 최신 패치 — 랭킹 도전 화면 개선
 
