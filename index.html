@@ -1387,3 +1387,30 @@ html.tistory-mobile-menu #menu #planetSelect{overflow-y:hidden}
 @media(max-width:380px){#rbContent .rb-row{padding:9px 7px;gap:6px}#rbContent .rb-row button{min-width:66px;font-size:12px}}
 </style>
 <style>#graphicsQuality,#infGraphicsQuality{background:#202a36;color:#f4f5f7;border:1px solid #68717c;border-radius:6px;padding:5px;font-size:12px}#game #discovery,#game #discovery *{pointer-events:none!important}html[data-graphics="normal"] .jp-rays{animation:none!important}html[data-graphics="low"] .jp-rays,html[data-graphics="low"] .jp-confetti{display:none!important}html[data-graphics="low"] .jackpot-item,html[data-graphics="low"] .jackpot-show,html[data-graphics="low"] .mine-hud{filter:none!important;box-shadow:none!important}html[data-graphics="low"] .jp-playing,html[data-graphics="low"] .jp-playing .jackpot-item{animation:none!important}html[data-graphics="low"] #game .relic-proc-fx,html[data-graphics="low"] #game .fever-impact-rays{display:none!important}</style>
+
+<style>
+/* Ranking challenge: fixed HUD, viewport-sized mine and scrollable equipment list. */
+body>main>#infiniteMode:not([hidden]){display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden;container-type:size;width:100%;box-sizing:border-box}
+#infiniteMode>.inf-heading,#infiniteMode>.challenge-stats{flex:0 0 auto}
+#infiniteMode>.inf-mine{flex:0 1 auto;min-height:0}
+#infiniteMode #infWorld{height:clamp(100px,38cqh,340px)}
+#infiniteMode>.game-tab-panel{display:flex;flex-direction:column;flex:1 1 0;min-height:0;overflow:hidden}
+#infiniteMode>.game-tab-panel>:not(#infShop){flex:0 0 auto}
+#infShop{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;touch-action:pan-y;overscroll-behavior:contain;align-content:start}
+#infShop::-webkit-scrollbar,#rankingScreen::-webkit-scrollbar{display:none}
+#rankingScreen{scrollbar-width:none}
+@container (max-height:540px){
+#infiniteMode .inf-heading h2{margin:2px 0;font-size:18px}
+#infiniteMode .inf-tools{gap:3px}
+#infiniteMode .inf-tools button,#infiniteMode .inf-tools select{min-height:28px;margin:0;padding:4px 6px;font-size:11px}
+#infiniteMode .challenge-stats{margin:4px 0}
+#infiniteMode .challenge-stats>div{padding:3px}
+#infiniteMode #infWorld{height:clamp(100px,40cqh,200px)}
+#infiniteMode .inf-result{padding:4px}
+#infiniteMode .inf-result h3{font-size:16px;margin:2px 0}
+#infiniteMode .inf-result p{font-size:11px;margin:2px 0}
+#infiniteMode .inf-result button{min-height:28px;margin:2px 0;padding:3px}
+#infiniteMode .inf-side{top:42px;padding:3px;gap:1px}
+#infiniteMode>.game-tab-panel{margin-top:4px;padding:5px}
+}
+</style>
